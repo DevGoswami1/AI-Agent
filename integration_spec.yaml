@@ -1,0 +1,45 @@
+authentication:
+  method: OAuth2
+  scopes:
+    - customers.read
+    - customers.write
+  webhook_signature_required: true
+data_fields:
+  - name: customer_id
+    type: uuid
+    required: true
+  - name: email
+    type: string
+    required: true
+  - name: created_at
+    type: datetime
+    required: true
+endpoints:
+  - name: create_customer
+    path: /customers
+    method: POST
+    auth_required: true
+    pagination: false
+    rate_limit_per_minute: 60
+  - name: get_customer
+    path: /customers/{id}
+    method: GET
+    auth_required: true
+    pagination: false
+    rate_limit_per_minute: 60
+  - name: list_transactions
+    path: /transactions
+    method: GET
+    auth_required: true
+    pagination: true
+    rate_limit_per_minute: 60
+operational:
+  sandbox_available: true
+  retry_support: true
+  idempotency_support: true
+  logging_hooks: true
+security:
+  compliance:
+    - SOC2
+  pii_present: true
+  encryption_at_rest: true

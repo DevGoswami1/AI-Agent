@@ -1,0 +1,54 @@
+{
+  "client_profile": {
+    "client_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+    "client_name": "FinTech Corp",
+    "industry": "Financial Services",
+    "integration_complexity": "High",
+    "primary_contact": "api-owner@fintech.example"
+  },
+  "integration_spec": {
+    "authentication": {
+      "method": "API_Key",
+      "scopes": ["customers.read", "transactions.read"],
+      "webhook_signature_required": false
+    },
+    "data_fields": [
+      {"name": "customer_id", "type": "string", "required": true},
+      {"name": "email", "type": "string", "required": true},
+      {"name": "status", "type": "string", "required": false, "enum": ["active", "inactive"]}
+    ],
+    "endpoints": [
+      {
+        "name": "create_customer",
+        "path": "/customers",
+        "method": "POST",
+        "auth_required": true,
+        "pagination": false,
+        "rate_limit_per_minute": 120
+      },
+      {
+        "name": "get_customer",
+        "path": "/customers/{id}",
+        "method": "GET",
+        "auth_required": true,
+        "pagination": false,
+        "rate_limit_per_minute": 120
+      }
+    ],
+    "operational": {
+      "sandbox_available": false,
+      "retry_support": true,
+      "idempotency_support": false,
+      "logging_hooks": true
+    },
+    "security": {
+      "compliance": ["PCI"],
+      "pii_present": true,
+      "encryption_at_rest": true
+    }
+  },
+  "documents": [],
+  "business_goal": "Compress client onboarding from intake to production validation.",
+  "target_go_live_days": 21,
+  "estimated_tokens_consumed": 4500
+}
